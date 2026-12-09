@@ -24,8 +24,6 @@ sudo apt install -y \
   cpu-checker \
   unzip
 
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-
 # Homebrew
 if [ 0 = `which brew | wc -l` ]; then
   bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
