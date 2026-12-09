@@ -19,9 +19,10 @@ brew install \
   tmux \
   vim
 
-brew install --cask \
-  alacritty \
-  keepassxc
+# alacritty's cask is disabled by Homebrew (fails macOS Gatekeeper as of
+# 2026-09-01); install it manually from https://github.com/alacritty/alacritty/releases
+# if/when you want it here.
+brew install --cask keepassxc
 
 pushd "$HOME"
 rm -rf .bash_profile .bash_logout .bashrc .zprofile .zshrc .tmux .p10k.zsh .config/nvim Brewfile
