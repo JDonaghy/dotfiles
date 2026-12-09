@@ -31,6 +31,12 @@ cd $HOME/src/dotfiles
 ./post-install.sh
 ```
 
+## Installation on macOS (Apple Silicon only)
+```bash
+cd $HOME/src/dotfiles
+./post-install-macos.sh
+```
+
 ## Installation on Immutable Linux (Fedora-based)
 Note that this should work on regular Linux as well provided the requirements are met.
 ### Requirements

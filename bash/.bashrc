@@ -119,7 +119,11 @@ if ! shopt -oq posix; then
     . /etc/bash_completion
   fi
 fi
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
 . "$HOME/.cargo/env"
 
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
@@ -129,5 +133,9 @@ export PATH=$HOME/.local/bin:$PATH
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/tools/android-studio/bin:$PATH"
 export PATH="$HOME/tools/cmdline-tools/bin:$PATH"
-export ANDROID_HOME="/home/john/Android/Sdk"
+if [[ "$(uname)" == "Darwin" ]]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+else
+  export ANDROID_HOME="/home/john/Android/Sdk"
+fi
 

@@ -141,14 +141,22 @@ export KUBECONFIG="$HOME/.kube/config"
 # fi
 
 # go
-export GOPATH=/usr/local/go/packages
-export GOROOT=/usr/local/go
-export GOBIN=/usr/local/go/bin
+if [[ "$(uname)" == "Darwin" ]]; then
+  export GOPATH="$HOME/go"
+else
+  export GOPATH=/usr/local/go/packages
+  export GOROOT=/usr/local/go
+  export GOBIN=/usr/local/go/bin
+fi
 export PATH=$PATH:$GOPATH/bin
 # go end
 
 # flutter
-export ANDROID_HOME="/home/john/Android/Sdk"
+if [[ "$(uname)" == "Darwin" ]]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+else
+  export ANDROID_HOME="/home/john/Android/Sdk"
+fi
 export PATH=$PATH:$ANDROID_HOME/platform-tools
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin/ 
 export PATH=$PATH:$ANDROID_HOME/build-tools/36.0.0/
@@ -170,12 +178,19 @@ export PATH="$PATH:$FLUTTER_BIN"
 # pipx
 export PATH="$PATH:$HOME/.local/bin"
 
-export KUBE_EDITOR=/home/linuxbrew/.linuxbrew/bin/nvim
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+export KUBE_EDITOR="$(command -v nvim)"
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh" ] && \. "/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh"  # This loads nvm
-[ -s "/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+if command -v brew &>/dev/null; then
+  NVM_BREW_PREFIX="$(brew --prefix nvm 2>/dev/null)"
+  [ -s "$NVM_BREW_PREFIX/nvm.sh" ] && \. "$NVM_BREW_PREFIX/nvm.sh"  # This loads nvm
+  [ -s "$NVM_BREW_PREFIX/etc/bash_completion.d/nvm" ] && \. "$NVM_BREW_PREFIX/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+fi
 
 if [[ -f $HOME/powerlevel10k/powerlevel10k.zsh-theme ]]; then
   source $HOME/powerlevel10k/powerlevel10k.zsh-theme
